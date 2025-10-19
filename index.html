@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Request account deletion and data removal from QuizDuel">
+    <title>QuizDuel - Account Deletion Request</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>QuizDuel Account Deletion</h1>
+            <p class="subtitle">Request permanent deletion of your account and personal data</p>
+        </header>
+
+        <main>
+            <section class="info-section">
+                <h2>What happens when you delete your account?</h2>
+                <ul>
+                    <li>Your personal information will be permanently deleted</li>
+                    <li>Your game history and statistics will be removed</li>
+                    <li>Your username will become available for others to use</li>
+                    <li>This action cannot be undone</li>
+                </ul>
+                <p class="warning">
+                    <strong>⚠️ Warning:</strong> Account deletion is permanent and cannot be reversed. 
+                    Please make sure you want to proceed before submitting this request.
+                </p>
+            </section>
+
+            <section class="form-section">
+                <h2>Request Account Deletion</h2>
+                <form id="deletionForm" novalidate>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            required 
+                            placeholder="Enter your account email"
+                            aria-required="true"
+                        >
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="username">Username *</label>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            name="username" 
+                            required 
+                            placeholder="Enter your QuizDuel username"
+                            aria-required="true"
+                        >
+                        <span class="error-message" id="usernameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reason">Reason for Deletion (Optional)</label>
+                        <textarea 
+                            id="reason" 
+                            name="reason" 
+                            rows="4" 
+                            placeholder="Please let us know why you're leaving (optional)"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input 
+                                type="checkbox" 
+                                id="confirm" 
+                                name="confirm" 
+                                required 
+                                aria-required="true"
+                            >
+                            <span>I understand that this action is permanent and cannot be undone *</span>
+                        </label>
+                        <span class="error-message" id="confirmError"></span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Submit Deletion Request</button>
+                        <button type="button" class="btn btn-secondary" onclick="window.history.back()">Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="privacy-section">
+                <h2>Privacy & Data Protection</h2>
+                <p>
+                    We take your privacy seriously. In accordance with GDPR and other data protection regulations, 
+                    we will process your deletion request within 30 days. You will receive a confirmation email 
+                    once your account and data have been successfully deleted.
+                </p>
+                <p>
+                    Some information may be retained for legal or regulatory purposes, including:
+                </p>
+                <ul>
+                    <li>Transaction records (required by law)</li>
+                    <li>Anonymized usage statistics</li>
+                    <li>Records of consent and deletion requests</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 QuizDuel. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-content">
+            <h2 id="modalTitle">✓ Request Submitted Successfully</h2>
+            <p>
+                Your account deletion request has been submitted. You will receive a confirmation email 
+                at <strong id="confirmedEmail"></strong> within the next few minutes.
+            </p>
+            <p>
+                We will process your request and permanently delete your account within 30 days.
+            </p>
+            <button class="btn btn-primary" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
